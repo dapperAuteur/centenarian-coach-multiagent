@@ -25,7 +25,6 @@ The supervisor classifies the user's question, decides which specialists to invo
 This repo demonstrates three LangGraph patterns: supervisor routing, per-agent retrieval, and state passing across nested subgraphs.
 
 This repo is the artifact for a LangChain Academy **Project** course (see [The course](#the-course)), 6 modules, 28 lessons, with a ~2.5-hour video walkthrough in production.
-Companion podcast (S1E3, coming after S1E1): *coming soon.*
 Sister courses in the same curriculum: [Triage Agent](https://github.com/dapperAuteur/witus-triage-agent) (Quickstart tier), [Field Reporter](https://github.com/dapperAuteur/wanderlearn-field-reporter) (Foundation tier).
 
 ---
@@ -577,7 +576,6 @@ Track progress in [Issues](./issues). PRs not currently accepted; this is a port
 - **Triage Agent (single-agent, human-in-the-loop):** [github.com/dapperAuteur/witus-triage-agent](https://github.com/dapperAuteur/witus-triage-agent)
 - **Field Reporter (reflection-loop agent):** [github.com/dapperAuteur/wanderlearn-field-reporter](https://github.com/dapperAuteur/wanderlearn-field-reporter)
 - **Honest model comparison:** [Gemini vs Claude SWOT](https://brandanthonymcdonald.com/blog/gemini-vs-claude-swot)
-- **Podcast walkthrough:** Live Long. Work Free., *coming soon.*
 - **4-lesson sister course (single-agent triage):** *coming soon.*
 - **5-lesson course for this repo:** *coming soon.*
 
@@ -629,7 +627,6 @@ If you are building a domain-spanning agent, a finance assistant, a multi-produc
 Brand Anthony McDonald. Solo builder. Operator of the WitUS ecosystem. Trained actor, working educator, sometimes a broadcast-team contractor at the Indianapolis Motor Speedway. Based in Indianapolis.
 
 - Blog: [brandanthonymcdonald.com](https://brandanthonymcdonald.com)
-- Podcast: [livelongworkfree.com](https://livelongworkfree.com)
 - LinkedIn: [linkedin.com/in/brandanthonymcdonald](https://linkedin.com/in/brandanthonymcdonald)
 - Email: a@awews.com
 
