@@ -399,8 +399,11 @@ pins the mapping.
 
 `/waitlist` posts to the **existing** `POST /api/waitlist` — the same endpoint the `/signin`
 email form uses, which inserts into the `waitlist` table (unique on email, so re-submitting
-is a no-op) and mirrors the signup to the central WitUS Inbox. No second waitlist mechanism
-was added. It asks for the address because Auth.js hands the error page a *code*, never the
+is a no-op) and mirrors the signup to the central WitUS Inbox. The address is checked with
+the Inbox's own rule first ([`src/lib/inbox-contract.ts`](./src/lib/inbox-contract.ts): zod 4's
+email pattern, at most 255 characters), so the visitor sees "A valid email is required." for
+any address the Inbox would refuse; a refused or failed send is logged with its form type and
+HTTP status, never the address. No second waitlist mechanism was added. It asks for the address because Auth.js hands the error page a *code*, never the
 address that was refused; prefilling would mean guessing.
 
 ---
