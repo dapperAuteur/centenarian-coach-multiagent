@@ -38,8 +38,9 @@ export async function POST(req: Request): Promise<Response> {
     // Mirror the signup to the central WitUS Inbox. Fire-and-forget so the
     // user's response is not delayed; the wrapper logs and short-circuits
     // when the INBOX_* env vars are unset, and logs a refusal or a thrown
-    // fetch with form_type and status (the local row above stays the copy). Every POST fires a webhook,
-    // including duplicates — the lowest-risk default per the integration
+    // fetch with form_type and status (the local row above stays the copy).
+    // Every POST fires a webhook, including duplicates: the lowest-risk
+    // default per the integration
     // handoff (BAM sees resubmissions in the Inbox queue and can act on
     // them).
     after(async () => {
