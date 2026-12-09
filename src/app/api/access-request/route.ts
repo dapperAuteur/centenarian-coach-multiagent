@@ -17,6 +17,7 @@
 import { NextResponse } from "next/server";
 import { signIn } from "@/auth";
 import { apiError, handleRouteError, newRequestId } from "@/lib/api-error";
+import { isInboxEmail } from "@/lib/inbox-contract";
 
 export const runtime = "nodejs";
 
@@ -24,15 +25,15 @@ interface AccessRequestBody {
   email?: unknown;
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export async function POST(req: Request): Promise<Response> {
   const requestId = newRequestId();
   const body = (await req.json().catch(() => ({}))) as AccessRequestBody;
   const email =
     typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
 
-  if (!email || !EMAIL_RE.test(email)) {
+  // Same rule as POST /api/waitlist (the Inbox's own), so an address that
+  // could never join the waitlist is refused here, before the consent step.
+  if (!isInboxEmail(email)) {
     return apiError(400, "A valid email is required.", requestId);
   }
 
