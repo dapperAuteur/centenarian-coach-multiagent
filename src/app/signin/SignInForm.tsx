@@ -119,6 +119,7 @@ export default function SignInForm() {
             id="email"
             type="email"
             required
+            maxLength={255}
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
