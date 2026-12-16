@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:migrate:prod": "DRIZZLE_AMBIENT_ENV=1 DOTENV_CONFIG_PATH=/dev/null drizzle-kit migrate",
     "kb:seed": "node --env-file=.env.local scripts/seed-kb.mjs",
     "kb:clear": "node --env-file=.env.local scripts/clear-kb.mjs",
     "kb:ingest": "node --env-file=.env.local scripts/ingest-kb.mjs",

@@ -168,6 +168,8 @@ cp .env.example .env.local
 
 # 4. Migrate schema (applies src/db/migrations to your database)
 pnpm db:migrate
+#    Production migrates itself on merge to main (.github/workflows/migrate-production.yml,
+#    `pnpm db:migrate:prod`); the manual fallback is in docs/01-operations.md
 
 # 5. Drop your own corpus into kb-fixtures/ (see kb-fixtures/README.md
 #    for the file shape) and seed it into the coach_kb table
